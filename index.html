@@ -6,19 +6,19 @@
     <title>3D Dojo Planner</title>
     <meta name="description" content="Plan your Warframe clan Dojo in 3D.">
     <link rel="stylesheet" href="css/style.css">
-<script>
-    (() => {
-        const fromDisk = location.protocol === 'file:';
-        const local = new URL('vendor/three/', location.href).href, cdn = 'https://unpkg.com/three@0.170.0/';
-        const imports = fromDisk
-            ? { three: cdn + 'build/three.module.min.js', 'three/addons/': cdn + 'examples/jsm/' }
-            : { three: local + 'three.module.min.js', 'three/addons/': local + 'addons/' };
-        const map = document.createElement('script');
-        map.type = 'importmap';
-        map.textContent = JSON.stringify({ imports });
-        document.currentScript.after(map);
-    })();
-</script>
+    <script>
+        (() => {
+            const fromDisk = location.protocol === 'file:';
+            const local = new URL('vendor/three/', location.href).href, cdn = 'https://unpkg.com/three@0.170.0/';
+            const imports = fromDisk
+                ? { three: cdn + 'build/three.module.min.js', 'three/addons/': cdn + 'examples/jsm/' }
+                : { three: local + 'three.module.min.js', 'three/addons/': local + 'addons/' };
+            const map = document.createElement('script');
+            map.type = 'importmap';
+            map.textContent = JSON.stringify({ imports });
+            document.currentScript.after(map);
+        })();
+    </script>
 </head>
 <body>
 <div id="app">
@@ -46,5 +46,6 @@
         <div id="insp"></div>
     </aside>
 </div>
+<script src="js/app.js"></script>
 </body>
 </html>
