@@ -4,8 +4,8 @@ A static site that will allow players among the Warframe community to experiment
 
 ## Use
 
-1. Left-click to move the scene around
-2. Right-click to spin around the scene
+1. Left-click to spin the scene around
+2. Right-click to move around the scene
 3. Drag the room wanted into the scene and build from there by attaching to doorways.
 
 ## Later potential features
