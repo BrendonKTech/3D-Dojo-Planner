@@ -1,0 +1,9 @@
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+*.local.html
+scratch/
+node_modules/
