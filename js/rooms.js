@@ -48,7 +48,9 @@ function room(id, name, cat, cap, energy, build, opts, bounds, doors) {
     ROOMS.push({
         id, name, cat, cap, energy, build, ...opts,
         bounds: bounds.map(([x1, z1, x2, z2, y1, y2, hidden]) => ({
-            x1:Math.min(x1, x2), z1:Math.min(z1, z2), y1:Math.max(x1, x2), z2:Math.max(z1, z2), y1, y2, hidden: !!hidden })),
+            // CHANGED (chapter 03): was "y1:Math.max(x1, x2)", so x2 was missing. The later
+            // "y1" in this object overwrote it, which is why nothing errored. Caught by rooms.test.js.
+            x1:Math.min(x1, x2), z1:Math.min(z1, z2), x2:Math.max(x1, x2), z2:Math.max(z1, z2), y1, y2, hidden: !!hidden })),
         doors: doors.map(([x, z, floor, ox, oz]) => ({ x, z, floor, ox, oz})),
     })
 }
@@ -275,3 +277,5 @@ room("old_elbow", "(Old) Elbow Connector", 'old', 0, 0, 0, { old: true, like: "e
 room("old_reactor", "(Old) Reactor", 'old', 0, 25, 0, { old: true, like: "reactor", unverified: true, note: OLD_NOTE + " Each one adds +25 Energy." },
   [[-10, -15, 10, 15, -8, 24]],
   [[0, 15, 0, 0, 1]]);
+
+const ROOM_BY_ID = Object.fromEntries(ROOMS.map(r => [r.id, r]));
